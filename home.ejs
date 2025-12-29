@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EventPortal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">EventPortal</a>
+    </nav>
+
+    <div class="container">
+        <div class="events-grid">
+            <% events.forEach(event => { %>
+                <div class="card">
+                    <% if(event.image) { %>
+                        <div class="card-img-container">
+                            <img src="/uploads/<%= event.image %>" alt="event">
+                        </div>
+                    <% } %>
+                    
+                    <div class="card-content">
+                        <h2><%= event.title %></h2>
+                        <p><%= event.description %></p>
+                        <div class="info">📍 <%= event.location %></div>
+                        <div class="info">📅 <%= event.date %> | ⏰ <%= event.time %></div>
+                        
+                        <a href="/register/<%= event._id %>" class="btn-reg">Register Now</a>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+</body>
+</html>

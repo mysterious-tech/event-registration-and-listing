@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Registrations | Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">Admin Panel</a>
+        <div>
+            <a href="/admin">Manage Events</a>
+            <a href="/admin/add">+ Add Event</a>
+            <a href="/">Back to Site</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 style="margin-bottom: 20px;">Event Registrations</h1>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Attendee Name</th>
+                        <th>Email Address</th>
+                        <th>Event Title</th>
+                        <th>Registration ID</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (registrations.length > 0) { %>
+                        <% registrations.forEach(reg => { %>
+                            <tr>
+                                <td style="font-weight: 600;"><%= reg.name %></td>
+                                <td><%= reg.email %></td>
+                                <td>
+                                    <span style="background: #e0e7ff; color: #4338ca; padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; font-weight: 500;">
+                                        <%= reg.eventTitle %>
+                                    </span>
+                                </td>
+                                <td style="color: #94a3b8; font-size: 0.8rem;"><%= reg._id %></td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 40px; color: #64748b;">
+                                No registrations found yet.
+                            </td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

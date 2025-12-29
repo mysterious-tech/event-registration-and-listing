@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">Admin Control Room</a>
+        <div>
+            <a href="/admin/add">+ Add Event</a>
+            <a href="/admin/registrations">View Registrations</a>
+            <a href="/">Back to Site</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Manage Events</h1>
+        
+        <div class="events-grid">
+            <% events.forEach(event => { %> <div class="card">
+                    <div class="card-img-container">
+                        <img src="/uploads/<%= event.image %>" alt="Event Image">
+                    </div>
+                    <div class="card-content">
+                        <h2><%= event.title %></h2>
+                        <p><%= event.date %> | <%= event.time %></p>
+                        
+                        <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px;">
+                            <a href="/admin/edit/<%= event._id %>" 
+                               style="display: block; text-align: center; background: #fbbf24; color: white; padding: 10px; border-radius: 8px; text-decoration: none; font-weight: 600;">
+                               Edit Event
+                            </a>
+
+                            <form action="/admin/delete-event/<%= event._id %>" method="POST" onsubmit="return confirm('Are you sure?')">
+                                <button type="submit" class="btn-del" style="width: 100%; margin: 0;">Delete Event</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            <% }) %> </div>
+    </div>
+</body>
+</html>

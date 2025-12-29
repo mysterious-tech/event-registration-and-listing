@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register | EventPortal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">EventPortal</a>
+        <div>
+            <a href="/">Home</a>
+            <a href="/admin">Admin</a>
+        </div>
+    </nav>
+
+    <div class="form-container">
+        <div class="registration-card">
+            <div class="form-header">
+                <h2>Join Event</h2>
+                <p>Registering for: <strong><%= event.title %></strong></p>
+            </div>
+
+            <form action="/register" method="POST" class="styled-form">
+                <input type="hidden" name="eventId" value="<%= event._id %>">
+                <input type="hidden" name="eventTitle" value="<%= event.title %>">
+
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="example@mail.com" required>
+                </div>
+
+                <button type="submit" class="btn-reg">Confirm Registration</button>
+                <a href="/" class="back-link">← Back to Home</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
